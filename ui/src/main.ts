@@ -1,3 +1,4 @@
+import { icon } from './icon';
 import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-600.css';
 import '@fontsource/fira-code/latin-400.css';
@@ -30,6 +31,7 @@ function element(id: string): HTMLElement {
 
 const bubble = element('bubble');
 const card = element('card');
+card.querySelector('[data-action="refresh"]')?.append(icon('refresh', 16));
 
 let latest: UsageUpdate | null = null;
 let pin: Pin = AUTO;
