@@ -120,7 +120,8 @@ Run the bun commands in `ui/` and the cargo commands at the repo root.
 
 ## Conventions
 
-- Versioning: the `VERSION` file uses `YY.Major.Minor.Patch[Suffix]`. CI bumps it on PR merge (see `.github/CI-CD-Guide.md`).
+- Versioning: the git tag holds the version, in the form `vYY.Major.Minor.Patch[Suffix]`. No `VERSION` file exists. A person pushes the tag that `ktemplate release --dry-run` prints (see `.github/CI-CD-Guide.md`).
+- Branch handler: add the type label, link the parent issue, then add the `start` label.
 - Branch: `<type>/<issue#>-<kebab-description>`. Commit and PR title: `<type>[(scope)]: <description>`.
 - Write prose and code comments in plain STE form: no em dash, no semicolon, no contraction.
 - Commit or push only when the user asks.

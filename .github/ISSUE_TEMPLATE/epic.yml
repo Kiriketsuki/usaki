@@ -6,7 +6,7 @@ body:
     - type: markdown
       attributes:
           value: |
-              Create an Epic to group a large body of work spanning multiple Tasks and Features. Epics branch from `main` and when merged back to `main` will bump the **Major** version (resetting Minor and Patch to 0: YY.**X**.0.0). The target branch will be rebased before merge to ensure a linear history.
+              Create an Epic to group a large body of work spanning multiple Tasks and Features. Epics branch from `main`. After you file the issue, add the `start` label to make the branch. An `epic` PR adds one to the Major part of the next release version.
 
               **Hierarchical Workflow**: Add Tasks and Features as sub-issues of this Epic so their branches automatically slot under the epic branch for coordinated delivery.
 
