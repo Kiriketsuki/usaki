@@ -4,6 +4,7 @@ import '@fontsource/inter/latin-600.css';
 import '@fontsource/fira-code/latin-400.css';
 import '@fontsource/fira-code/latin-600.css';
 import './style.css';
+import './motion.css';
 
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
@@ -85,6 +86,7 @@ function refresh(): void {
 function setOpen(value: boolean): void {
   if (open === value) return;
   open = value;
+  bubble.classList.toggle('returning', !value);
   draw();
   (open ? card : bubble).focus();
 }
