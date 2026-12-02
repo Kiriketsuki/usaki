@@ -6,7 +6,7 @@ body:
     - type: markdown
       attributes:
           value: |
-              Thanks for taking the time to suggest a new feature! Features can branch from an Epic or from `main`. When merged, they bump the **Minor** version (3rd digit: YY.M.**X**.0, resetting Patch to 0). The target branch will be rebased before merge to ensure a linear history.
+              Thanks for taking the time to suggest a new feature! Features can branch from an Epic or from `main`. After you file the issue, link the parent issue and add the `start` label to make the branch. A `feat` PR adds one to the Minor part of the next release version.
 
               **Hierarchical Workflow**: If this feature belongs to a specific Epic, add it as a sub-issue to that Epic issue for automatic parent tracking.
 

@@ -6,7 +6,7 @@ body:
     - type: markdown
       attributes:
           value: |
-              Create a task to track a specific piece of work. Tasks branch from their parent issue's branch (or `main` if standalone) and when merged back will bump the **Patch** version (4th digit: YY.M.m.**X**). The target branch will be rebased before merge to ensure a linear history.
+              Create a task to track a specific piece of work. Tasks branch from their parent issue branch, or from `main` if standalone. After you file the issue, link the parent issue and add the `start` label to make the branch. The PR is squash merged.
 
               Sub-issues tracked inside a Task will automatically branch from the task branch.
 
