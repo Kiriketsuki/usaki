@@ -178,6 +178,8 @@ body {
 }
 
 .card .acct.empty {
+  flex-direction: row;
+  align-items: center;
   justify-content: center;
   font-size: 13px;
   color: #a0a4b8;
@@ -193,6 +195,14 @@ body {
 .card .name {
   font-size: 13px;
   font-weight: 600;
+}
+
+.card .tag,
+.card .nodata,
+.card .pnote {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .card .tag {

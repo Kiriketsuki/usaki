@@ -1,0 +1,50 @@
+:root {
+  --motion-press: 70ms;
+  --motion-icon: 110ms;
+  --motion-panel: 150ms;
+  --motion-enter: cubic-bezier(0, 0, .38, .9);
+  /* Samples of the critically damped unit step, normalized at six time constants. */
+  --motion-settle: linear(0, .231 15%, .546 30%, .765 45%, .889 60%, .955 75%, 1);
+}
+
+.card button:hover,
+.card button:focus-visible {
+  color: white;
+  background: #252836;
+}
+
+.card button:active {
+  background: #363a4f;
+}
+
+[data-drag]:active {
+  cursor: grabbing;
+}
+
+.bubble:focus-visible .glass {
+  background: #383c50;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card button > :is(svg, img) {
+    transition: transform var(--motion-icon) var(--motion-settle);
+  }
+
+  .card .icon-trigger:where(:hover) svg {
+    transform: rotate(18deg);
+  }
+
+  .card button:active > :is(svg, img) {
+    transform: scale(.91);
+    transition-duration: var(--motion-press);
+  }
+
+  .card:not([hidden]), .bubble.returning:not([hidden]) {
+    animation: surface-enter var(--motion-panel) var(--motion-enter);
+  }
+
+  @keyframes surface-enter {
+    from { opacity: .78; transform: translateY(2px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}

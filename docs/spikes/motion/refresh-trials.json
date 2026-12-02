@@ -1,0 +1,22 @@
+[
+  {"fail": true, "sample": [["Refreshing\u2026", 3.4000000059604645], ["Refresh failed", 265.40000000596046]]},
+  {"fail": false, "sample": [["Refreshing\u2026", 1.7000000029802322], ["updated now", 263.20000000298023]]},
+  {"fail": true, "sample": [["Refreshing\u2026", 2.1000000089406967], ["Refresh failed", 264.20000000298023]]},
+  {"fail": false, "sample": [["Refreshing\u2026", 2.0999999940395355], ["updated now", 263.8999999910593]]},
+  {"fail": true, "sample": [["Refreshing\u2026", 1.5999999940395355], ["Refresh failed", 263.79999999701977]]},
+  {"fail": false, "sample": [["Refreshing\u2026", 1.800000011920929], ["updated now", 263.70000000298023]]},
+  {"fail": true, "sample": [["Refreshing\u2026", 1.7000000029802322], ["Refresh failed", 263.1000000089407]]},
+  {"fail": false, "sample": [["Refreshing\u2026", 1.3999999910593033], ["updated now", 263.8999999910593]]},
+  {"fail": true, "sample": [["Refreshing\u2026", 1.7999999970197678], ["Refresh failed", 263.3999999910593]]},
+  {"fail": false, "sample": [["Refreshing\u2026", 1.7999999970197678], ["updated now", 263.8999999910593]]},
+  {"fail": true, "sample": [["Refreshing\u2026", 1.7999999970197678], ["Refresh failed", 263.90000000596046]]},
+  {"fail": false, "sample": [["Refreshing\u2026", 1.5999999940395355], ["updated now", 262.79999999701977]]},
+  {"fail": true, "sample": [["Refreshing\u2026", 2.0999999940395355], ["Refresh failed", 263.40000000596046]]},
+  {"fail": false, "sample": [["Refreshing\u2026", 1.6000000089406967], ["updated now", 263.1000000089407]]},
+  {"fail": true, "sample": [["Refreshing\u2026", 1.7999999970197678], ["Refresh failed", 263.70000000298023]]},
+  {"fail": false, "sample": [["Refreshing\u2026", 1.3999999910593033], ["updated now", 263.09999999403954]]},
+  {"fail": true, "sample": [["Refreshing\u2026", 1.5], ["Refresh failed", 262.90000000596046]]},
+  {"fail": false, "sample": [["Refreshing\u2026", 1.7999999970197678], ["updated now", 263.29999999701977]]},
+  {"fail": true, "sample": [["Refreshing\u2026", 1.5], ["Refresh failed", 264]]},
+  {"fail": false, "sample": [["Refreshing\u2026", 2.2999999970197678], ["updated now", 263.5]]}
+]
