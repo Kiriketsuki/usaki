@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-metaphor="hexagonal dial turns forward">
+  <g data-motion="rotate(18)" data-motion-origin="12 12" data-motion-kind="pulse"><path d="M19 9 L16 4 H8 L4 12 L8 20 H16 L19 15 M19 5 V10 H14"/></g>
+</svg>

@@ -209,3 +209,23 @@ Onboarding for install and first run is issue #14.
 - **2026-10-26:** rabbit layout D: a front-view rabbit with a head cell, body cells, mosaic ears, foot pads and a backplate (issue #21).
 - **2026-10-26:** the work on issue #19 removed the bubble drop shadow. The window edge cut it into a faint rectangle.
 - **2026-11-13:** each cell has one 5h ring and a 7d water fill in place of the ring pair. In hub mode each seat is a cell and a pool has none (issue #28).
+
+## Interface icons
+
+The card uses the custom kiconmaker set in `icons/src`. Build it with
+`kiconmaker.py build` from the repo root. The style in `icons.toml` follows
+the flat edges of the rabbit. Refresh turns on hover or keyboard focus.
+
+| Surface | Artwork |
+|---|---|
+| Bubble, app icon and collapse button | usaKi rabbit |
+| Account and seat identity | Claude starburst and Codex chevron |
+| Window usage and phase | Data-driven ring, water fill, bar and moon |
+| Card toolbar and window rows | Refresh, reset and stale |
+| Head tag and hub selection | Auto, pin, pool and next |
+| Empty account list or missing usage | Empty tray |
+| Balance and pool notes | Credits, forecast, refill and warning |
+| Widget movement | Drag, available for a gesture hint |
+| Planned settings, tray and onboarding | Settings, tray and login |
+
+The compact seat table keeps text for priority, live usage and seat state.

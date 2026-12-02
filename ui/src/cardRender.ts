@@ -1,3 +1,4 @@
+import { icon } from './icon';
 // Draws a CardView into the card markup of index.html. The rows are a port of
 // docs/design/mockup/Card.dc.html.
 
@@ -38,12 +39,9 @@ function markNode(a: AccountRow): SVGElement {
   return el;
 }
 
-// The stale mark. A diamond polygon stands in for the text glyph of the mockup.
 function staleNode(text: string): HTMLElement {
   const el = html('span', 'stale');
-  const mark = svg('svg', { width: 8, height: 8, viewBox: '0 0 8 8', 'aria-hidden': 'true' });
-  mark.append(svg('polygon', { points: '4,0 8,4 4,8 0,4', fill: 'currentColor' }));
-  el.append(mark, document.createTextNode(text));
+  el.append(icon('stale'), document.createTextNode(text));
   return el;
 }
 
@@ -57,17 +55,6 @@ function moonNode(w: WindowRow): HTMLElement {
   return box;
 }
 
-// The reset mark: a hex arc with a triangle head, both straight-edged, in place of the
-// text glyph of the mockup.
-function resetMark(): SVGElement {
-  const el = svg('svg', { width: 9, height: 9, viewBox: '0 0 10 10', 'aria-hidden': 'true' });
-  el.append(
-    svg('polyline', { points: '8.5,3 7,0.8 3,0.8 1,4.5 3,8.8 7,8.8 8.6,6.3', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.2 }),
-    svg('polygon', { points: '9.8,0.6 9.6,4.4 6.2,3', fill: 'currentColor' })
-  );
-  return el;
-}
-
 function windowNode(w: WindowRow): HTMLElement {
   const row = html('div', 'win');
   const track = html('div', 'bar');
@@ -76,7 +63,7 @@ function windowNode(w: WindowRow): HTMLElement {
   fill.style.background = w.color;
   track.append(fill);
   const reset = html('span', 'reset' + (w.left === 'ready' ? ' ready' : ''));
-  if (w.at) reset.append(resetMark());
+  if (w.at) reset.append(icon('reset'));
   reset.append(document.createTextNode(' ' + w.left + ' '), html('span', 'at', w.at));
   row.append(html('span', 'label', w.label), track, html('span', 'pct', w.pct), moonNode(w), reset);
   return row;
@@ -85,7 +72,7 @@ function windowNode(w: WindowRow): HTMLElement {
 // The credits row: the label and the balance as the provider gives it.
 function creditsNode(text: string): HTMLElement {
   const row = html('div', 'credits');
-  row.append(html('span', 'label', 'credits'), html('span', 'balance', text));
+  row.append(icon('credits'), html('span', 'label', 'credits'), html('span', 'balance', text));
   return row;
 }
 
@@ -94,13 +81,21 @@ function accountNode(a: AccountRow): HTMLElement {
   block.style.height = a.height + 'px';
   const title = html('div', 'title');
   title.append(markNode(a), html('span', 'name', a.name));
-  if (a.tag) title.append(html('span', 'tag', a.tag));
+  if (a.tag) {
+    const tag = html('span', 'tag', a.tag);
+    tag.prepend(icon(a.pool ? 'pool' : a.tag === 'pinned' ? 'pin' : 'auto'));
+    title.append(tag);
+  }
   title.append(html('span', 'grow'));
   if (a.stale) title.append(staleNode(a.stale));
   const wins = html('div', 'wins');
   wins.style.opacity = a.stale ? String(STALE_ROWS) : '1';
   wins.append(...a.windows.map(windowNode));
-  if (a.noData) wins.append(html('div', 'nodata', NO_DATA_TEXT));
+  if (a.noData) {
+    const message = html('div', 'nodata', NO_DATA_TEXT);
+    message.prepend(icon('empty'));
+    wins.append(message);
+  }
   if (a.credits != null) wins.append(creditsNode(a.credits));
   block.append(title, wins);
   return block;
@@ -112,8 +107,14 @@ function seatNode(s: SeatRow): HTMLElement {
   const row = html('div', 'seat' + (s.dim ? ' dim' : ''));
   const state = html('span', SEAT_STATE_CLASS, s.state);
   state.style.color = s.stateColour;
+  const next = html('span', 'next');
+  if (s.next) {
+    next.append(icon('next'));
+    next.setAttribute('aria-label', 'Next seat');
+    next.setAttribute('role', 'img');
+  }
   row.append(
-    html('span', 'next', s.next ? '>' : ''),
+    next,
     html('span', 'sname', s.name),
     state,
     html('span', 'prio', s.priority),
@@ -127,7 +128,11 @@ function seatNode(s: SeatRow): HTMLElement {
 function poolNode(a: AccountRow, p: PoolBlock): HTMLElement {
   const block = accountNode(a);
   const wins = part<HTMLElement>(block, '.wins');
-  const note = (cls: string, text: string) => html('div', 'pnote ' + cls, text);
+  const note = (cls: 'forecast' | 'refill' | 'warn', text: string) => {
+    const line = html('div', 'pnote ' + cls, text);
+    line.prepend(icon(cls === 'warn' ? 'warning' : cls));
+    return line;
+  };
   if (p.forecast) wins.append(note('forecast', p.forecast));
   if (p.refill) wins.append(note('refill', p.refill));
   p.warnings.forEach((w) => wins.append(note('warn', w)));
@@ -137,6 +142,7 @@ function poolNode(a: AccountRow, p: PoolBlock): HTMLElement {
 
 function emptyNode(): HTMLElement {
   const block = html('div', 'acct empty', 'No account data yet.');
+  block.prepend(icon('empty', 16));
   block.style.height = CARD_ROW + 'px';
   return block;
 }
