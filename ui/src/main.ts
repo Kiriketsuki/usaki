@@ -38,6 +38,8 @@ let latest: UsageUpdate | null = null;
 let pin: Pin = AUTO;
 let open = false;
 let windowSize = '';
+let refreshing = false;
+let refreshFailed = false;
 
 // The window size follows the cell count, or the card size when the card is open. The page
 // asks the backend to resize only when the size changes. The backend keeps the top-left
@@ -58,6 +60,8 @@ function draw(): void {
   card.hidden = !open;
   if (open) {
     const view = cardView(latest, now, pin);
+    if (refreshing) view.updated = 'Refreshing…';
+    else if (refreshFailed || latest?.error) view.updated = 'Refresh failed';
     renderCard(card, view);
     fitWindow(view.width, view.height);
   } else {
@@ -72,15 +76,26 @@ function accept(update: UsageUpdate): void {
   update.accounts
     .filter((a) => a.error)
     .forEach((a) => console.error('usaki: ' + a.error));
+  refreshFailed = false;
   latest = update;
   pin = keepPin(viewAccounts(update), pin);
   draw();
 }
 
-function refresh(): void {
-  invoke<UsageUpdate>('get_usage')
-    .then(accept)
-    .catch((err) => console.error('usaki: Cannot get the usage data.', err));
+async function refresh(): Promise<void> {
+  if (refreshing) return;
+  refreshing = true;
+  draw();
+  try {
+    const update = await invoke<UsageUpdate>('get_usage');
+    refreshing = false;
+    accept(update);
+  } catch (err) {
+    refreshing = false;
+    refreshFailed = true;
+    draw();
+    console.error('usaki: Cannot get the usage data.', err);
+  }
 }
 
 function setOpen(value: boolean): void {

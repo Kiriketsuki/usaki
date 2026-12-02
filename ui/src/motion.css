@@ -30,7 +30,7 @@
     transition: transform var(--motion-icon) var(--motion-settle);
   }
 
-  .card .icon-trigger:hover svg {
+  .card .icon-trigger:where(:hover) svg {
     transform: rotate(18deg);
   }
 
